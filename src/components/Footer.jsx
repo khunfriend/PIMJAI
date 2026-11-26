@@ -1,8 +1,10 @@
 import { Instagram, Facebook, TikTok, YouTube, ArrowUp } from './Icons.jsx';
+import { shortAbout } from '../data/brand.js';
 
 export default function Footer() {
   return (
     <footer className="footer">
+      <p className="footer-about">{shortAbout}</p>
       <div className="logo">
         <span className="logo-main">Lumière</span>
         <span className="logo-sub">Parfum</span>

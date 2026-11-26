@@ -7,7 +7,7 @@ const links = [
   { id: 'story', label: 'The House' },
 ];
 
-export default function Header({ cartCount, wishCount }) {
+export default function Header({ route, solid, cartCount, wishCount, onCartClick }) {
   const [active, setActive] = useState('home');
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -21,13 +21,17 @@ export default function Header({ cartCount, wishCount }) {
   const go = (id) => {
     setActive(id);
     setOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    if (route !== '/') {
+      window.location.hash = '/';
+      setTimeout(scroll, 60);
+    } else scroll();
   };
 
   return (
     <>
       <div className="announce">✦ Complimentary gift wrapping with every order ✦</div>
-      <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
+      <header className={`header ${scrolled || solid ? 'is-scrolled' : ''}`}>
         <button className="icon-btn menu-btn" onClick={() => setOpen(!open)} aria-label="Menu"><MenuIcon /></button>
         <nav className={`nav ${open ? 'is-open' : ''}`}>
           {links.map((l) => (
@@ -46,7 +50,7 @@ export default function Header({ cartCount, wishCount }) {
           <button className="icon-btn" aria-label="Wishlist">
             <HeartIcon />{wishCount > 0 && <span className="badge">{wishCount}</span>}
           </button>
-          <button className="icon-btn" aria-label="Cart">
+          <button className="icon-btn" aria-label="Cart" onClick={onCartClick}>
             <BagIcon /><span className="count">{cartCount}</span>
           </button>
         </div>

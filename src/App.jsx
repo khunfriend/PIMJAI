@@ -5,25 +5,58 @@ import Collection from './components/Collection.jsx';
 import Story from './components/Story.jsx';
 import Newsletter from './components/Newsletter.jsx';
 import Footer from './components/Footer.jsx';
+import CartDrawer from './components/CartDrawer.jsx';
+import Checkout from './pages/Checkout.jsx';
+import OrderSuccess from './pages/OrderSuccess.jsx';
+import useCart from './hooks/useCart.js';
+import useHashRoute, { navigate } from './hooks/useHashRoute.js';
 
 export default function App() {
-  const [cart, setCart] = useState([]);
+  const cart = useCart();
+  const route = useHashRoute();
   const [wishlist, setWishlist] = useState([]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [lastOrder, setLastOrder] = useState(null);
 
-  const addToCart = (product) => setCart((c) => [...c, product]);
+  const addToCart = (product) => {
+    cart.add(product);
+    setDrawerOpen(true);
+  };
   const toggleWish = (id) =>
     setWishlist((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id]));
 
+  const placeOrder = (order) => {
+    setLastOrder(order);
+    cart.clear();
+    navigate('/success');
+  };
+
+  let page;
+  if (route === '/checkout') page = <Checkout cart={cart} onPlaced={placeOrder} />;
+  else if (route === '/success') page = <OrderSuccess order={lastOrder} />;
+  else page = (
+    <>
+      <Hero />
+      <Collection onAdd={addToCart} onWish={toggleWish} wishlist={wishlist} />
+      <Story />
+      <Newsletter />
+    </>
+  );
+
+  const isShop = route !== '/checkout' && route !== '/success';
+
   return (
     <>
-      <Header cartCount={cart.length} wishCount={wishlist.length} />
-      <main>
-        <Hero />
-        <Collection onAdd={addToCart} onWish={toggleWish} wishlist={wishlist} />
-        <Story />
-        <Newsletter />
-      </main>
+      <Header
+        route={route}
+        solid={!isShop}
+        cartCount={cart.count}
+        wishCount={wishlist.length}
+        onCartClick={() => setDrawerOpen(true)}
+      />
+      <main className={isShop ? '' : 'page-light'}>{page}</main>
       <Footer />
+      <CartDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} cart={cart} />
     </>
   );
 }

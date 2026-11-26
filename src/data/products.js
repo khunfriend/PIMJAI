@@ -63,6 +63,7 @@ export const heroSlides = [
     label: 'Ambre Divin',
     liquid: '#d99a3c',
   },
+
 ];
 
 export const formatPrice = (n) => `฿ ${n.toLocaleString('en-US')}`;
