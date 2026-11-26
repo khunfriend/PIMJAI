@@ -484,3 +484,66 @@ legend { font-family: var(--display); font-size: 16px; text-transform: uppercase
   .pay-tabs { grid-template-columns: 1fr; }
   .promptpay { flex-direction: column; text-align: center; }
 }
+
+/* ================= responsive: mobile app-like layout ================= */
+.mobile-nav, .summary-toggle, .checkout-bar { display: none; }
+
+@media (max-width: 760px) {
+  /* header: ย้ายไอคอนค้นหา/หัวใจไปไว้ที่แถบล่าง */
+  .announce { font-size: 9px; letter-spacing: .12em; padding: 6px 12px; }
+  .header-actions .icon-btn:not(:last-child) { display: none; }
+
+  /* แถบเมนูล่าง */
+  .mobile-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    background: rgba(18, 11, 8, .96); backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(243, 233, 219, .12);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav button {
+    display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0;
+    color: rgba(243, 233, 219, .55); font-family: var(--sans); font-size: 9px; letter-spacing: .1em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .mobile-nav button.active { color: var(--gold-light); }
+  .mobile-nav .ico { position: relative; display: inline-flex; }
+  .mobile-nav .dot {
+    position: absolute; top: -4px; right: -8px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px;
+    background: var(--rose); color: #fff; font-style: normal; font-size: 9px; display: grid; place-items: center;
+  }
+  body:has(.mobile-nav) { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  body:has(.mobile-nav) .to-top { display: none; }
+
+  /* สินค้า: แถวเดียวปัดซ้ายขวา เห็นการ์ดถัดไปโผล่นิดหนึ่ง */
+  .grid {
+    display: flex; justify-content: flex-start; gap: 14px; max-width: none; margin: 0 -16px; padding: 4px 16px 18px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .grid::-webkit-scrollbar { display: none; }
+  .grid .card { flex: 0 0 78%; scroll-snap-align: center; }
+  .card:hover { transform: none; }
+  .wish { opacity: 1; }
+
+  /* checkout: สรุปพับได้ + แถบสั่งซื้อติดล่าง */
+  .checkout { padding-bottom: 110px; }
+  .summary { padding: 0; background: #efe4d4; }
+  .summary-toggle {
+    display: flex; justify-content: space-between; align-items: center; width: 100%;
+    padding: 16px 18px; font-family: var(--display); font-size: 13px; letter-spacing: .04em; text-align: left;
+  }
+  .summary-toggle span::after { content: ' ▾'; font-size: 10px; }
+  .summary.open .summary-toggle span::after { content: ' ▴'; }
+  .summary h2, .summary-submit, .summary .muted.small { display: none; }
+  .summary-body { display: none; padding: 0 18px 18px; }
+  .summary.open .summary-body { display: block; animation: fadeUp .3s ease both; }
+  .checkout-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--cream); border-top: 1px solid #d6c5ad; box-shadow: 0 -8px 24px rgba(0, 0, 0, .08);
+  }
+  .checkout-bar small { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+  .checkout-bar strong { font-family: var(--display); font-size: 18px; }
+  .checkout-bar .btn { padding: 14px 28px; }
+}

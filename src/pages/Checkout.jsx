@@ -31,6 +31,7 @@ export default function Checkout({ cart, onPlaced }) {
   const [promoError, setPromoError] = useState('');
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [summaryOpen, setSummaryOpen] = useState(false);
 
   const set = (k) => (e) => {
     let v = e.target.value;
@@ -120,7 +121,7 @@ export default function Checkout({ cart, onPlaced }) {
         <span>›</span><strong>Checkout</strong><span>›</span><span className="muted">Confirmation</span>
       </div>
 
-      <form className="checkout-grid" onSubmit={submit} noValidate>
+      <form id="checkout-form" className="checkout-grid" onSubmit={submit} noValidate>
         <div className="checkout-main">
           <fieldset>
             <legend><span className="step-no">1</span> Contact</legend>
@@ -198,8 +199,14 @@ export default function Checkout({ cart, onPlaced }) {
           </fieldset>
         </div>
 
-        <aside className="summary">
+        <aside className={`summary ${summaryOpen ? 'open' : ''}`}>
+          {/* มือถือ: กดเปิด/ปิดสรุปคำสั่งซื้อ */}
+          <button type="button" className="summary-toggle" onClick={() => setSummaryOpen((v) => !v)} aria-expanded={summaryOpen}>
+            <span>{summaryOpen ? 'Hide' : 'Show'} order summary ({cart.count})</span>
+            <strong>{formatPrice(total)}</strong>
+          </button>
           <h2>Order Summary</h2>
+          <div className="summary-body">
           <ul>
             {cart.items.map((i) => (
               <li key={i.id}>
@@ -226,12 +233,21 @@ export default function Checkout({ cart, onPlaced }) {
             <div className="row total"><span>Total</span><strong>{formatPrice(total)}</strong></div>
           </div>
 
-          <button type="submit" className="btn btn-dark btn-block" disabled={submitting}>
+          </div>
+          <button type="submit" className="btn btn-dark btn-block summary-submit" disabled={submitting}>
             {submitting ? 'Processing…' : `Place Order · ${formatPrice(total)}`}
           </button>
           <p className="muted small">Try promo code <b>LUMIERE10</b> for 10% off.</p>
         </aside>
       </form>
+
+      {/* มือถือ: แถบยอดรวม + ปุ่มสั่งซื้อติดขอบล่าง */}
+      <div className="checkout-bar">
+        <div><small>Total</small><strong>{formatPrice(total)}</strong></div>
+        <button type="submit" form="checkout-form" className="btn btn-dark" disabled={submitting}>
+          {submitting ? 'Processing…' : 'Place Order'}
+        </button>
+      </div>
     </section>
   );
 }

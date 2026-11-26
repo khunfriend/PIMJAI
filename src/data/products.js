@@ -36,6 +36,15 @@ export const products = [
     theme: 'amber',
     image: '/images/ambre-divin.jpg',
   },
+  {
+    id: 5,
+    name: 'PIMJAI',
+    notes: ['Amber', 'Spices', 'Wood'],
+    price: 8990,
+    liquid: '#d99a3c',
+    theme: 'amber',
+    image: '/images/ambre-divin.jpg',
+  },  
 ];
 
 export const heroSlides = [
@@ -63,7 +72,14 @@ export const heroSlides = [
     label: 'Ambre Divin',
     liquid: '#d99a3c',
   },
-
+  {
+    eyebrow: 'Golden Hour',
+    title: 'Ambre',
+    subtitle: 'Divin',
+    tagline: 'Warmth that lingers',
+    label: 'Ambre Divin',
+    liquid: '#d99a3c',
+  },
 ];
 
 export const formatPrice = (n) => `฿ ${n.toLocaleString('en-US')}`;

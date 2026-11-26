@@ -6,6 +6,7 @@ import Story from './components/Story.jsx';
 import Newsletter from './components/Newsletter.jsx';
 import Footer from './components/Footer.jsx';
 import CartDrawer from './components/CartDrawer.jsx';
+import MobileNav from './components/MobileNav.jsx';
 import Checkout from './pages/Checkout.jsx';
 import OrderSuccess from './pages/OrderSuccess.jsx';
 import useCart from './hooks/useCart.js';
@@ -54,8 +55,11 @@ export default function App() {
         wishCount={wishlist.length}
         onCartClick={() => setDrawerOpen(true)}
       />
-      <main className={isShop ? '' : 'page-light'}>{page}</main>
+      <main className={isShop ? 'shop' : 'page-light'}>{page}</main>
       <Footer />
+      {isShop && (
+        <MobileNav cartCount={cart.count} wishCount={wishlist.length} onCartClick={() => setDrawerOpen(true)} />
+      )}
       <CartDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} cart={cart} />
     </>
   );
